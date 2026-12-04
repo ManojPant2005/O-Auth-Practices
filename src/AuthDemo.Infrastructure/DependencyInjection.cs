@@ -1,4 +1,5 @@
-﻿using AuthDemo.Infrastructure.Identity;
+﻿using AuthDemo.Application.Auth;
+using AuthDemo.Infrastructure.Identity;
 using AuthDemo.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +17,7 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
-
+        services.AddScoped<IAuthService, AuthService>();
         services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         {
             options.User.RequireUniqueEmail = true;
