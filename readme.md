@@ -1,4 +1,4 @@
-# AuthDemo
+# O-Auth Implementation - .NET Core MVC Template
 
 A small ASP.NET Core MVC app for learning authentication and authorization properly: email and password login, "Sign in with Google", a protected dashboard, and a clean logout.
 
