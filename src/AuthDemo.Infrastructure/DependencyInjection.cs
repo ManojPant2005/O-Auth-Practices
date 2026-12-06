@@ -1,4 +1,5 @@
 ﻿using AuthDemo.Application.Auth;
+using AuthDemo.Application.Users;
 using AuthDemo.Infrastructure.Identity;
 using AuthDemo.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
@@ -17,7 +18,7 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
-        services.AddScoped<IAuthService, AuthService>();
+
         services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         {
             options.User.RequireUniqueEmail = true;
@@ -26,7 +27,11 @@ public static class DependencyInjection
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
         })
             .AddEntityFrameworkStores<AppDbContext>()
+            .AddClaimsPrincipalFactory<AppClaimsPrincipalFactory>()
             .AddDefaultTokenProviders();
+
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUserQueryService, UserQueryService>();
 
         return services;
     }

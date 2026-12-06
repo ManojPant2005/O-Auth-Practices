@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace AuthDemo.Domain.Constants;
 
-namespace AuthDemo.Domain.Constants
+public static class AppClaimTypes
 {
-    internal class AppClaimTypes
-    {
-    }
+    public const string DisplayName = "display_name";
 }

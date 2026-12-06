@@ -1,5 +1,6 @@
 ﻿using AuthDemo.Application.Auth;
 using AuthDemo.Application.Common;
+using AuthDemo.Domain.Constants;
 using Microsoft.AspNetCore.Identity;
 
 namespace AuthDemo.Infrastructure.Identity;
@@ -20,6 +21,10 @@ public class AuthService(
         var created = await userManager.CreateAsync(user, request.Password);
         if (!created.Succeeded)
             return Result.Failure(created.Errors.Select(e => e.Description));
+
+        var roleResult = await userManager.AddToRoleAsync(user, Roles.User);
+        if (!roleResult.Succeeded)
+            return Result.Failure(roleResult.Errors.Select(e => e.Description));
 
         await signInManager.SignInAsync(user, isPersistent: false);
         return Result.Success();

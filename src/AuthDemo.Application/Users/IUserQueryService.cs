@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace AuthDemo.Application.Users;
 
-namespace AuthDemo.Application.Users
+public record UserSummary(
+    string Email,
+    string DisplayName,
+    IReadOnlyList<string> Roles,
+    DateTime CreatedAtUtc);
+
+public interface IUserQueryService
 {
-    internal class IUserQueryService
-    {
-    }
+    Task<IReadOnlyList<UserSummary>> GetUsersAsync();
 }
