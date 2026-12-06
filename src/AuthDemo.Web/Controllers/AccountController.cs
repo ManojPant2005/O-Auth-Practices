@@ -41,7 +41,7 @@ public class AccountController(IAuthService authService) : Controller
             new RegisterRequest(model.Email, model.Password, model.DisplayName));
 
         if (result.Succeeded)
-            return RedirectToAction("Index", "Home");   // becomes the dashboard in Step 4
+            return RedirectToAction("Index", "Dashboard");
 
         foreach (var error in result.Errors)
             ModelState.AddModelError(string.Empty, error);
@@ -62,5 +62,5 @@ public class AccountController(IAuthService authService) : Controller
     private IActionResult RedirectToLocal(string? returnUrl)
         => !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
             ? LocalRedirect(returnUrl)
-            : RedirectToAction("Index", "Home");
+            : RedirectToAction("Index", "Dashboard");
 }

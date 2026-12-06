@@ -1,5 +1,39 @@
-﻿    @*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model AuthDemo.Web.ViewModels.Dashboard.DashboardViewModel
 @{
+    ViewData["Title"] = "Dashboard";
 }
+
+<h1 class="h3 mb-1">Welcome, @Model.DisplayName</h1>
+<p class="text-muted">@Model.Email</p>
+
+<p>
+    Roles:
+    @if (Model.Roles.Count == 0)
+    {
+        <span class="text-muted">none</span>
+    }
+    @foreach (var role in Model.Roles)
+    {
+        <span class="badge bg-secondary me-1">@role</span>
+    }
+</p>
+
+<h2 class="h5 mt-4">Your claims</h2>
+<p class="text-muted small">
+    These are the facts stored inside your encrypted auth cookie. The server reads them on every request.
+</p>
+
+<table class="table table-sm">
+    <thead>
+        <tr><th>Type</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model.Claims)
+        {
+            <tr>
+                <td class="text-break small">@claim.Type</td>
+                <td class="text-break">@claim.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
