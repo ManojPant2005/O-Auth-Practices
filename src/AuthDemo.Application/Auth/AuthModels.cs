@@ -10,3 +10,15 @@ public enum LoginStatus
     InvalidCredentials,
     LockedOut
 }
+
+public record ExternalProvider(string Name, string DisplayName);
+
+public record ExternalLoginChallenge(string Provider, IReadOnlyDictionary<string, string?> Items);
+
+public enum ExternalLoginStatus
+{
+    Succeeded,
+    LockedOut,
+    EmailAlreadyRegistered,
+    Failed
+}
